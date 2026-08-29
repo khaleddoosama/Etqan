@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurelia Home — Residential Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div><strong>Aurelia Home</strong><span>Residential Control</span></div>
+      </div>
+
+      <nav class="zone-nav" aria-label="Zones">
+        <button class="nav-item active" data-zone="living"><span class="nav-icon">⌂</span><span>Living Room</span></button>
+        <button class="nav-item" data-zone="kitchen"><span class="nav-icon">◫</span><span>Kitchen</span></button>
+        <button class="nav-item" data-zone="security"><span class="nav-icon">◈</span><span>Security Zones</span></button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="eyebrow">HOME STATUS</span>
+        <div class="status-row"><span class="status-dot"></span><strong>Everything looks good</strong></div>
+        <p>8 devices online · 2 automations running</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">THURSDAY · 27 AUG</span><h1 id="pageTitle">Living Room</h1></div>
+        <div class="top-actions"><button class="ghost-btn">Energy overview</button><div class="avatar">KH</div></div>
+      </header>
+
+      <section id="living" class="zone-view active">
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div><span class="eyebrow">ROOM AMBIENCE</span><h2>Warm evening scene</h2><p>Comfort lighting, balanced temperature and quiet mode are active.</p></div>
+            <div class="temperature"><span>24</span><sup>°C</sup></div>
+          </article>
+          <article class="metric-card"><span class="metric-label">Energy now</span><strong>2.48 <small>kW</small></strong><span class="trend down">↓ 8% vs yesterday</span></article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">QUICK CONTROL</span><h2>Appliances</h2></div><span class="muted">Tap a toggle to change status</span></div>
+
+        <div class="device-grid">
+          <article class="device-card">
+            <div class="device-top"><span class="device-icon">◉</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+            <h3>Ambient Lights</h3><p>6 fixtures · Warm 40%</p><div class="device-meta"><span>42 W</span><span>On</span></div>
+          </article>
+          <article class="device-card">
+            <div class="device-top"><span class="device-icon">❄</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+            <h3>Air Conditioner</h3><p>Target temperature 24°C</p><div class="device-meta"><span>1.84 kW</span><span>On</span></div>
+          </article>
+          <article class="device-card">
+            <div class="device-top"><span class="device-icon">▣</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            <h3>Smart TV</h3><p>Living display · Standby</p><div class="device-meta"><span>4 W</span><span>Off</span></div>
+          </article>
+        </div>
+
+        <section class="metrics-panel">
+          <div class="section-heading compact"><div><span class="eyebrow">DEVICE METRICS</span><h2>Consumption table</h2></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Device</th><th>Status</th><th>Power</th><th>Today</th><th>Monthly est.</th></tr></thead>
+              <tbody>
+                <tr><td>Ambient Lights</td><td><span class="pill on">On</span></td><td>42 W</td><td>0.18 kWh</td><td>5.4 kWh</td></tr>
+                <tr><td>Air Conditioner</td><td><span class="pill on">On</span></td><td>1.84 kW</td><td>7.60 kWh</td><td>228 kWh</td></tr>
+                <tr><td>Smart TV</td><td><span class="pill off">Off</span></td><td>4 W</td><td>0.03 kWh</td><td>0.9 kWh</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="kitchen" class="zone-view">
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div><span class="eyebrow">KITCHEN STATUS</span><h2>Ready for breakfast</h2><p>Refrigeration stable, coffee maker scheduled, no safety warnings.</p></div>
+            <div class="temperature"><span>22</span><sup>°C</sup></div>
+          </article>
+          <article class="metric-card"><span class="metric-label">Energy now</span><strong>0.96 <small>kW</small></strong><span class="trend">Normal load</span></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">QUICK CONTROL</span><h2>Kitchen appliances</h2></div></div>
+        <div class="device-grid">
+          <article class="device-card"><div class="device-top"><span class="device-icon">▥</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div><h3>Refrigerator</h3><p>Cooling at 4°C</p><div class="device-meta"><span>150 W</span><span>On</span></div></article>
+          <article class="device-card"><div class="device-top"><span class="device-icon">☕</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h3>Coffee Maker</h3><p>Schedule 07:00 AM</p><div class="device-meta"><span>0 W</span><span>Off</span></div></article>
+          <article class="device-card"><div class="device-top"><span class="device-icon">◧</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h3>Dishwasher</h3><p>Cycle completed</p><div class="device-meta"><span>0 W</span><span>Off</span></div></article>
+        </div>
+        <section class="metrics-panel">
+          <div class="section-heading compact"><div><span class="eyebrow">DEVICE METRICS</span><h2>Consumption table</h2></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Device</th><th>Status</th><th>Power</th><th>Today</th><th>Monthly est.</th></tr></thead><tbody>
+            <tr><td>Refrigerator</td><td><span class="pill on">On</span></td><td>150 W</td><td>3.6 kWh</td><td>108 kWh</td></tr>
+            <tr><td>Coffee Maker</td><td><span class="pill off">Off</span></td><td>0 W</td><td>0.21 kWh</td><td>6.3 kWh</td></tr>
+            <tr><td>Dishwasher</td><td><span class="pill off">Off</span></td><td>0 W</td><td>0.74 kWh</td><td>22.2 kWh</td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+
+      <section id="security" class="zone-view">
+        <div class="hero-grid">
+          <article class="hero-card security-hero">
+            <div><span class="eyebrow">SECURITY MODE</span><h2>Home perimeter secured</h2><p>All monitored entry points are closed. Motion detection is active.</p></div>
+            <div class="shield">✓</div>
+          </article>
+          <article class="metric-card"><span class="metric-label">Active sensors</span><strong>7 <small>/ 7</small></strong><span class="trend down">All online</span></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">SECURITY ZONES</span><h2>Access & monitoring</h2></div></div>
+        <div class="device-grid">
+          <article class="device-card"><div class="device-top"><span class="device-icon">⌂</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div><h3>Main Entrance</h3><p>Door + camera monitoring</p><div class="device-meta"><span>Locked</span><span>On</span></div></article>
+          <article class="device-card"><div class="device-top"><span class="device-icon">◫</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div><h3>Garden Zone</h3><p>Motion + perimeter sensor</p><div class="device-meta"><span>Armed</span><span>On</span></div></article>
+          <article class="device-card"><div class="device-top"><span class="device-icon">◈</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div><h3>Garage</h3><p>Door contact + camera</p><div class="device-meta"><span>Closed</span><span>On</span></div></article>
+        </div>
+        <section class="metrics-panel">
+          <div class="section-heading compact"><div><span class="eyebrow">ZONE METRICS</span><h2>Security device table</h2></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Zone</th><th>Status</th><th>Last event</th><th>Battery</th><th>Connection</th></tr></thead><tbody>
+            <tr><td>Main Entrance</td><td><span class="pill on">Armed</span></td><td>00:18</td><td>94%</td><td>Excellent</td></tr>
+            <tr><td>Garden Zone</td><td><span class="pill on">Armed</span></td><td>23:46</td><td>88%</td><td>Excellent</td></tr>
+            <tr><td>Garage</td><td><span class="pill on">Armed</span></td><td>22:31</td><td>91%</td><td>Good</td></tr>
+          </tbody></table></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
