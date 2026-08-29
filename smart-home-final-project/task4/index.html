@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Task 4 - Fail-Safe Fire Alarm Logic Simulator</title>
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#263544;--muted:#6c7b88;--line:#d9e1e8;--accent:#2e5a88;--safe:#2e7d4f;--alarm:#b33a3a}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1050px;margin:40px auto;padding:0 20px}.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(30,55,80,.06)}
+.hero{padding:28px;margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:24px}h2{margin:0 0 18px;font-size:20px}.switchrow{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.switchrow:last-child{border-bottom:0}.label strong{display:block}.label span{font-size:13px;color:var(--muted)}
+.toggle{position:relative;width:56px;height:30px}.toggle input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;background:#bfc9d2;border-radius:99px;cursor:pointer;transition:.2s}.slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 5px rgba(0,0,0,.15)}.toggle input:checked+.slider{background:var(--accent)}.toggle input:checked+.slider:before{transform:translateX(26px)}
+.output{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lamp{padding:22px;border-radius:16px;border:1px solid var(--line);text-align:center;background:#f9fbfc}.lamp .dot{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;background:#cfd7dd;box-shadow:inset 0 0 0 6px rgba(255,255,255,.7)}.lamp.active.alarm .dot{background:var(--alarm);box-shadow:0 0 24px rgba(179,58,58,.45)}.lamp.active.safe .dot{background:var(--safe);box-shadow:0 0 24px rgba(46,125,79,.35)}
+.equation{margin-top:16px;padding:15px;border-radius:12px;background:#eef3f8;font-weight:700;text-align:center;color:var(--accent)}
+.state{margin-top:14px;padding:13px;border-radius:12px;font-weight:700;text-align:center}.state.safe{background:#e8f5ed;color:var(--safe)}.state.alarm{background:#fdecec;color:var(--alarm)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border:1px solid var(--line);text-align:center}th{background:#eef3f8}.current{outline:3px solid rgba(46,90,136,.25);background:#f6f9fc}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>Fail-Safe Fire Suppression Alarm Logic</h1>
+    <p>Interactive reference for recreating the circuit in Logically. ALARM = S OR H OR (NOT P).</p>
+  </section>
+  <div class="grid">
+    <section class="card">
+      <h2>Inputs</h2>
+      <div class="switchrow"><div class="label"><strong>S - Smoke Sensor</strong><span>ON = smoke detected</span></div><label class="toggle"><input id="smoke" type="checkbox"><span class="slider"></span></label></div>
+      <div class="switchrow"><div class="label"><strong>H - Heat Sensor</strong><span>ON = extreme heat detected</span></div><label class="toggle"><input id="heat" type="checkbox"><span class="slider"></span></label></div>
+      <div class="switchrow"><div class="label"><strong>P - Power Healthy</strong><span>ON = monitoring power path is healthy</span></div><label class="toggle"><input id="power" type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="equation">ALARM = S OR H OR (NOT P)</div>
+      <p class="note">Fail-safe rule: when P becomes 0, the alarm activates even if smoke and heat are both 0.</p>
+    </section>
+    <section class="card">
+      <h2>Outputs</h2>
+      <div class="output">
+        <div id="alarmLamp" class="lamp alarm"><div class="dot"></div><strong>Red LED + Buzzer</strong><div id="alarmValue">ALARM = 0</div></div>
+        <div id="safeLamp" class="lamp safe active"><div class="dot"></div><strong>Green LED</strong><div id="safeValue">SAFE = 1</div></div>
+      </div>
+      <div id="state" class="state safe">SYSTEM SAFE</div>
+      <p class="note" id="reason">No smoke, no extreme heat, and power-health signal is present.</p>
+    </section>
+  </div>
+  <section class="card" style="margin-top:18px">
+    <h2>Truth Table</h2>
+    <table id="truth"><thead><tr><th>S</th><th>H</th><th>P</th><th>NOT P</th><th>ALARM</th><th>State</th></tr></thead><tbody></tbody></table>
+  </section>
+</div>
+<script>
+const smoke=document.getElementById('smoke'),heat=document.getElementById('heat'),power=document.getElementById('power');
+const tbody=document.querySelector('#truth tbody');
+const rows=[];
+for(let s=0;s<=1;s++)for(let h=0;h<=1;h++)for(let p=0;p<=1;p++){
+  const f=1-p,a=(s||h||f)?1:0;
+  const tr=document.createElement('tr'); tr.dataset.key=`${s}${h}${p}`;
+  tr.innerHTML=`<td>${s}</td><td>${h}</td><td>${p}</td><td>${f}</td><td>${a}</td><td>${a?'EMERGENCY':'SAFE'}</td>`; tbody.appendChild(tr); rows.push(tr);
+}
+function update(){
+  const s=smoke.checked?1:0,h=heat.checked?1:0,p=power.checked?1:0,f=1-p,a=(s||h||f)?1:0,safe=1-a;
+  document.getElementById('alarmValue').textContent=`ALARM = ${a}`; document.getElementById('safeValue').textContent=`SAFE = ${safe}`;
+  document.getElementById('alarmLamp').classList.toggle('active',!!a); document.getElementById('safeLamp').classList.toggle('active',!!safe);
+  const st=document.getElementById('state'); st.textContent=a?'EMERGENCY ALARM':'SYSTEM SAFE'; st.className='state '+(a?'alarm':'safe');
+  let reasons=[]; if(s) reasons.push('smoke detected'); if(h) reasons.push('extreme heat detected'); if(!p) reasons.push('power-health signal lost');
+  document.getElementById('reason').textContent=a?('Alarm reason: '+reasons.join(', ')+'.'):'No smoke, no extreme heat, and power-health signal is present.';
+  rows.forEach(r=>r.classList.toggle('current',r.dataset.key===`${s}${h}${p}`));
+}
+[smoke,heat,power].forEach(x=>x.addEventListener('change',update)); update();
+</script>
+</body>
+</html>
